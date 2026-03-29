@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "531091939868",
+    "project_id": "cineverse-flutter-2024",
+    "storage_bucket": "cineverse-flutter-2024.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:531091939868:android:ddd6108d6e4e0b327475d9",
+        "android_client_info": {
+          "package_name": "com.cineverse.cineverse"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWvtPxnh3LuMAzOJIEVMnzL6Jgh3TkeJE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

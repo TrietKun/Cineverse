@@ -1,0 +1,237 @@
+{
+  "@@locale": "en",
+
+  "appName": "CineVerse",
+  "appTagline": "Your universe of movies",
+
+  "home": "Home",
+  "discover": "Discover",
+  "search": "Search",
+  "watchlist": "Watchlist",
+  "settings": "Settings",
+  "profile": "Profile",
+
+  "trending": "Trending",
+  "trendingToday": "Trending Today",
+  "trendingThisWeek": "Trending This Week",
+  "nowPlaying": "Now Playing",
+  "popular": "Popular",
+  "topRated": "Top Rated",
+  "upcoming": "Upcoming",
+  "similar": "Similar Movies",
+  "recommended": "Recommended For You",
+  "cast": "Cast",
+  "crew": "Crew",
+  "reviews": "Reviews",
+  "trailers": "Trailers",
+  "photos": "Photos",
+  "seeAll": "See All",
+  "knownFor": "Known For",
+  "biography": "Biography",
+  "filmography": "Filmography",
+  "personalInfo": "Personal Info",
+
+  "overview": "Overview",
+  "releaseDate": "Release Date",
+  "runtime": "Runtime",
+  "budget": "Budget",
+  "revenue": "Revenue",
+  "genres": "Genres",
+  "status": "Status",
+  "originalLanguage": "Original Language",
+  "originalTitle": "Original Title",
+  "productionCompanies": "Production Companies",
+  "productionCountries": "Production Countries",
+  "director": "Director",
+  "rating": "Rating",
+  "voteCount": "{count} votes",
+  "@voteCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+
+  "addToWatchlist": "Add to Watchlist",
+  "removeFromWatchlist": "Remove from Watchlist",
+  "addedToWatchlist": "Added to watchlist",
+  "removedFromWatchlist": "Removed from watchlist",
+  "share": "Share",
+  "playTrailer": "Play Trailer",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "ok": "OK",
+  "save": "Save",
+  "apply": "Apply",
+  "reset": "Reset",
+  "clearAll": "Clear All",
+  "close": "Close",
+  "back": "Back",
+  "next": "Next",
+  "done": "Done",
+  "delete": "Delete",
+  "edit": "Edit",
+  "confirm": "Confirm",
+  "login": "Login",
+  "logout": "Logout",
+  "signUp": "Sign Up",
+  "continueAsGuest": "Continue as Guest",
+  "welcomeBack": "Welcome back!",
+  "loginSubtitle": "Sign in to access your watchlist and personalized recommendations.",
+
+  "searchHint": "Search movies, people...",
+  "recentSearches": "Recent Searches",
+  "clearSearchHistory": "Clear Search History",
+  "noResults": "No results found",
+  "noResultsMessage": "Try adjusting your search or filter to find what you are looking for.",
+  "searchPrompt": "Search for your favorite movies",
+  "searchPromptMessage": "Find movies, actors, and more.",
+
+  "emptyWatchlist": "Your watchlist is empty",
+  "emptyWatchlistMessage": "Start adding movies to keep track of what you want to watch.",
+  "browseMovies": "Browse Movies",
+
+  "errorGeneric": "Something went wrong",
+  "errorGenericMessage": "An unexpected error occurred. Please try again.",
+  "errorNetwork": "No internet connection",
+  "errorNetworkMessage": "Please check your connection and try again.",
+  "errorServer": "Server error",
+  "errorServerMessage": "Our servers are having trouble. Please try again later.",
+  "errorTimeout": "Request timed out",
+  "errorTimeoutMessage": "The request took too long. Please try again.",
+  "errorNotFound": "Content not found",
+  "errorNotFoundMessage": "The content you are looking for could not be found.",
+  "errorUnauthorized": "Session expired",
+  "errorUnauthorizedMessage": "Your session has expired. Please login again.",
+
+  "appearance": "Appearance",
+  "darkMode": "Dark Mode",
+  "lightMode": "Light Mode",
+  "systemDefault": "System Default",
+  "theme": "Theme",
+  "language": "Language",
+  "english": "English",
+  "vietnamese": "Vietnamese",
+  "about": "About",
+  "version": "Version {version}",
+  "@version": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyPolicy": "Privacy Policy",
+  "termsOfService": "Terms of Service",
+  "licenses": "Licenses",
+  "rateApp": "Rate App",
+  "contactUs": "Contact Us",
+  "notifications": "Notifications",
+  "cache": "Cache",
+  "clearCache": "Clear Cache",
+  "clearCacheConfirm": "Are you sure you want to clear the cache?",
+  "cacheCleared": "Cache cleared successfully",
+  "general": "General",
+  "support": "Support",
+  "legal": "Legal",
+
+  "filter": "Filter",
+  "filters": "Filters",
+  "sortBy": "Sort By",
+  "popularityDesc": "Popularity (High to Low)",
+  "popularityAsc": "Popularity (Low to High)",
+  "ratingDesc": "Rating (High to Low)",
+  "ratingAsc": "Rating (Low to High)",
+  "releaseDateDesc": "Release Date (Newest)",
+  "releaseDateAsc": "Release Date (Oldest)",
+  "year": "Year",
+  "genre": "Genre",
+  "allGenres": "All Genres",
+  "allYears": "All Years",
+
+  "poweredByTmdb": "Powered by TMDb",
+  "noOverview": "No overview available.",
+  "noBiography": "No biography available.",
+  "loading": "Loading...",
+  "minutesShort": "min",
+  "hoursShort": "h",
+  "runtimeFormat": "{hours}h {minutes}m",
+  "@runtimeFormat": {
+    "placeholders": {
+      "hours": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+
+  "movieCount": "{count, plural, =0{No movies} =1{1 movie} other{{count} movies}}",
+  "@movieCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "born": "Born",
+  "died": "Died",
+  "placeOfBirth": "Place of Birth",
+  "alsoKnownAs": "Also Known As",
+  "gender": "Gender",
+  "department": "Department",
+  "acting": "Acting",
+
+  "splashLoading": "Getting things ready...",
+  "onboardingTitle1": "Discover Movies",
+  "onboardingBody1": "Browse thousands of movies from every genre and era.",
+  "onboardingTitle2": "Save Your Favorites",
+  "onboardingBody2": "Build your personal watchlist and never miss a great movie.",
+  "onboardingTitle3": "Stay Updated",
+  "onboardingBody3": "Get the latest trailers, reviews, and release dates.",
+  "getStarted": "Get Started",
+  "skip": "Skip",
+
+  "watchNow": "Watch Now",
+  "whatToWatch": "What do you want to watch?",
+  "popularSearches": "Popular Searches",
+  "readMore": "Read more",
+  "showLess": "Show less",
+  "inWatchlist": "In Watchlist",
+  "ratingComingSoon": "Rating coming soon",
+  "noMoviesFound": "No movies found.",
+  "removeFromWatchlistTitle": "Remove from watchlist?",
+  "removeFromWatchlistConfirm": "Are you sure you want to remove \"{title}\" from your watchlist?",
+  "@removeFromWatchlistConfirm": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+  "remove": "Remove",
+  "undo": "Undo",
+  "removedFromWatchlistMessage": "\"{title}\" removed from watchlist",
+  "@removedFromWatchlistMessage": {
+    "placeholders": {
+      "title": { "type": "String" }
+    }
+  },
+  "emptyWatchlistDescription": "Start exploring and save movies you want to watch later. They will all appear here.",
+  "switchToListView": "Switch to list view",
+  "switchToGridView": "Switch to grid view",
+  "failedToLoadWatchlist": "Failed to load watchlist",
+  "logoutConfirmTitle": "Logout",
+  "logoutConfirmMessage": "Are you sure you want to logout? Your local watchlist data will be preserved.",
+  "appVersionLabel": "App Version",
+
+  "account": "Account",
+  "display": "Display",
+  "cacheManagement": "Cache Management",
+  "clearImageCache": "Clear Image Cache",
+  "clearDataCache": "Clear Data Cache",
+  "imageCacheCleared": "Image cache cleared",
+  "dataCacheCleared": "Data cache cleared",
+  "enableAnimations": "Enable Animations",
+  "highQualityImages": "High Quality Images",
+  "highQualityImagesDescription": "Use higher resolution images (uses more data)",
+  "pushNotifications": "Push Notifications",
+  "newReleases": "New Releases",
+  "rateAndSupport": "Rate & Support",
+  "sendFeedback": "Send Feedback"
+}
