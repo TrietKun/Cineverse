@@ -233,5 +233,11 @@
   "pushNotifications": "Push Notifications",
   "newReleases": "New Releases",
   "rateAndSupport": "Rate & Support",
-  "sendFeedback": "Send Feedback"
+  "sendFeedback": "Send Feedback",
+
+  "playbackFailed": "Can't play this video",
+  "playbackFailedMessage": "Every available source for this video is unreachable right now. Try again later or open it in your browser.",
+  "openInBrowser": "Open in browser",
+  "cannotOpenBrowser": "No app available to open this link",
+  "noPlaybackSource": "This episode has no playable source"
 }

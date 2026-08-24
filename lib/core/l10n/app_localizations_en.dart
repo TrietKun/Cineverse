@@ -590,4 +590,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendFeedback => 'Send Feedback';
+
+  @override
+  String get playbackFailed => 'Can\'t play this video';
+
+  @override
+  String get playbackFailedMessage =>
+      'Every available source for this video is unreachable right now. Try again later or open it in your browser.';
+
+  @override
+  String get openInBrowser => 'Open in browser';
+
+  @override
+  String get cannotOpenBrowser => 'No app available to open this link';
+
+  @override
+  String get noPlaybackSource => 'This episode has no playable source';
 }

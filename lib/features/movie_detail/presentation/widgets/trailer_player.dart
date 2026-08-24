@@ -1,16 +1,14 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:webview_flutter/webview_flutter.dart';
-import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
+
+import 'package:cineverse/features/movie_detail/presentation/widgets/web_video_player.dart';
 
 /// In-app YouTube trailer player with autoplay.
 ///
-/// Uses platform-specific WebKit config on iOS to allow media autoplay
-/// without user gesture, then loads YouTube mobile and auto-clicks play.
-class TrailerPlayer extends StatefulWidget {
+/// Loads the YouTube embed page directly. The privacy-enhanced host is tried
+/// first and plain `youtube.com` is the fallback; third-party Invidious
+/// mirrors are deliberately not used — they answer WebView traffic with
+/// anti-bot challenges instead of the video.
+class TrailerPlayer extends StatelessWidget {
   const TrailerPlayer({
     super.key,
     required this.videoKey,
@@ -32,114 +30,33 @@ class TrailerPlayer extends StatefulWidget {
     );
   }
 
-  @override
-  State<TrailerPlayer> createState() => _TrailerPlayerState();
-}
+  static const String _embedParams =
+      'autoplay=1&playsinline=1&rel=0&modestbranding=1';
 
-class _TrailerPlayerState extends State<TrailerPlayer> {
-  late final WebViewController _controller;
-  bool _isLoading = true;
-
-  @override
-  void initState() {
-    super.initState();
-
-    SystemChrome.setPreferredOrientations(DeviceOrientation.values);
-
-    // Platform-specific: allow autoplay without user gesture on iOS
-    late final PlatformWebViewControllerCreationParams params;
-    if (Platform.isIOS) {
-      params = WebKitWebViewControllerCreationParams(
-        allowsInlineMediaPlayback: true,
-        mediaTypesRequiringUserAction: const <PlaybackMediaTypes>{},
-      );
-    } else {
-      params = const PlatformWebViewControllerCreationParams();
+  /// Clicks through YouTube's own play button when autoplay is refused.
+  static const String _autoPlayScript = '''
+    function tryPlay() {
+      document.querySelectorAll('video').forEach(function(v) {
+        v.muted = false;
+        v.play().catch(function(){});
+      });
+      document.querySelectorAll(
+        'button[aria-label="Play"], .ytp-large-play-button, .ytp-play-button'
+      ).forEach(function(b) { b.click(); });
     }
-
-    final controller = WebViewController.fromPlatformCreationParams(params)
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(Colors.black)
-      ..enableZoom(false)
-      ..setNavigationDelegate(
-        NavigationDelegate(
-          onPageFinished: (_) {
-            if (mounted) setState(() => _isLoading = false);
-            // Auto-click play after page loads
-            _autoPlay();
-          },
-        ),
-      )
-      ..loadRequest(
-        Uri.parse(
-          'https://inv.nadeko.net/embed/${widget.videoKey}?autoplay=1&quality=720',
-        ),
-      );
-
-    _controller = controller;
-  }
-
-  void _autoPlay() {
-    _controller.runJavaScript('''
-      function tryPlay() {
-        var videos = document.querySelectorAll('video');
-        videos.forEach(function(v) {
-          v.muted = false;
-          v.play().catch(function(){});
-        });
-        // Also click any play buttons
-        document.querySelectorAll(
-          'button[aria-label="Play"], .ytp-large-play-button, .ytp-play-button, [class*="play"]'
-        ).forEach(function(b) { b.click(); });
-      }
-      tryPlay();
-      setTimeout(tryPlay, 800);
-      setTimeout(tryPlay, 1500);
-      setTimeout(tryPlay, 2500);
-      setTimeout(tryPlay, 4000);
-    ''');
-  }
-
-  @override
-  void dispose() {
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    super.dispose();
-  }
+    tryPlay();
+    [800, 1500, 2500, 4000].forEach(function(d) { setTimeout(tryPlay, d); });
+  ''';
 
   @override
   Widget build(BuildContext context) {
-    const gold = Color(0xFFC8A96E);
-
-    return Scaffold(
-      backgroundColor: Colors.black,
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF070710),
-        foregroundColor: Colors.white,
-        elevation: 0,
-        title: Text(
-          widget.title,
-          style: GoogleFonts.dmSans(
-            color: Colors.white,
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
-      body: Stack(
-        children: [
-          WebViewWidget(controller: _controller),
-          if (_isLoading)
-            const Center(
-              child: CircularProgressIndicator(color: gold),
-            ),
-        ],
-      ),
+    return WebVideoPlayer(
+      title: title,
+      sources: [
+        'https://www.youtube-nocookie.com/embed/$videoKey?$_embedParams',
+        'https://www.youtube.com/embed/$videoKey?$_embedParams',
+      ],
+      autoPlayScript: _autoPlayScript,
     );
   }
 }

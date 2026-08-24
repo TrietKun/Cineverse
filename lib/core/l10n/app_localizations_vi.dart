@@ -589,4 +589,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sendFeedback => 'Gui phan hoi';
+
+  @override
+  String get playbackFailed => 'Khong the phat video nay';
+
+  @override
+  String get playbackFailedMessage =>
+      'Tat ca nguon phat cua video nay hien khong truy cap duoc. Vui long thu lai sau hoac mo bang trinh duyet.';
+
+  @override
+  String get openInBrowser => 'Mo bang trinh duyet';
+
+  @override
+  String get cannotOpenBrowser => 'Khong co ung dung nao de mo lien ket nay';
+
+  @override
+  String get noPlaybackSource => 'Tap phim nay khong co nguon phat';
 }

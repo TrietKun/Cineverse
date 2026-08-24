@@ -254,15 +254,21 @@ class _MovieDetailContentState extends ConsumerState<_MovieDetailContent> {
               child: EpisodeList(
                 episodes: movie.episodes,
                 onEpisodeTap: (episode, serverName) {
-                  final embedUrl = episode.linkEmbed;
-                  if (embedUrl != null && embedUrl.isNotEmpty) {
-                    EpisodePlayer.show(
-                      context,
-                      embedUrl: embedUrl,
-                      title:
-                          '${movie.displayTitle} - Tập ${episode.name}',
+                  final sources = episodePlaybackSources(
+                    movie: movie,
+                    episode: episode,
+                  );
+                  if (sources.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.noPlaybackSource)),
                     );
+                    return;
                   }
+                  EpisodePlayer.show(
+                    context,
+                    sources: sources,
+                    title: '${movie.displayTitle} - Tập ${episode.name}',
+                  );
                 },
               ),
             ),
@@ -464,7 +470,10 @@ class _WatchNowButton extends StatelessWidget {
             onTap: () {
               EpisodePlayer.show(
                 context,
-                embedUrl: firstEp.linkEmbed!,
+                sources: episodePlaybackSources(
+                  movie: movie,
+                  episode: firstEp,
+                ),
                 title: '${movie.displayTitle} - Tập ${firstEp.name}',
               );
             },

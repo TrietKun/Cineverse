@@ -1195,6 +1195,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send Feedback'**
   String get sendFeedback;
+
+  /// No description provided for @playbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t play this video'**
+  String get playbackFailed;
+
+  /// No description provided for @playbackFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every available source for this video is unreachable right now. Try again later or open it in your browser.'**
+  String get playbackFailedMessage;
+
+  /// No description provided for @openInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in browser'**
+  String get openInBrowser;
+
+  /// No description provided for @cannotOpenBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'No app available to open this link'**
+  String get cannotOpenBrowser;
+
+  /// No description provided for @noPlaybackSource.
+  ///
+  /// In en, this message translates to:
+  /// **'This episode has no playable source'**
+  String get noPlaybackSource;
 }
 
 class _AppLocalizationsDelegate

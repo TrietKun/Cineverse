@@ -198,5 +198,11 @@
   "pushNotifications": "Thong bao day",
   "newReleases": "Phim moi",
   "rateAndSupport": "Danh gia & Ho tro",
-  "sendFeedback": "Gui phan hoi"
+  "sendFeedback": "Gui phan hoi",
+
+  "playbackFailed": "Khong the phat video nay",
+  "playbackFailedMessage": "Tat ca nguon phat cua video nay hien khong truy cap duoc. Vui long thu lai sau hoac mo bang trinh duyet.",
+  "openInBrowser": "Mo bang trinh duyet",
+  "cannotOpenBrowser": "Khong co ung dung nao de mo lien ket nay",
+  "noPlaybackSource": "Tap phim nay khong co nguon phat"
 }
